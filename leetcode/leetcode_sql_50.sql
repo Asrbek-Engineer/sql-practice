@@ -226,6 +226,35 @@ left join Bonus as b
     on e.empId = b.empId
 where b.bonus < 1000 or b.bonus is null
 
+-- 570. Managers with at Least 5 Direct Reports
+-- https://leetcode.com/problems/managers-with-at-least-5-direct-reports/
+select
+    m.name
+from Employee as e
+join Employee as m
+    on e.managerId = m.id
+group by m.id, m.name
+having count(m.id) >= 5
+
+-- 185. Department Top Three Salaries
+-- https://leetcode.com/problems/department-top-three-salaries/
+select
+    d.name as Department,
+    t.name as Employee,
+    t.salary as Salary
+from (
+    select
+        id,
+        departmentId,
+        name,
+        salary,
+        dense_rank() over(partition by departmentId order by salary desc) as r
+    from Employee
+)t
+left join Department as d
+    on t.departmentId = d.id
+where r <= 3
+
 -- =================
 -- other problems (not in SQL 50)
 -- =================
